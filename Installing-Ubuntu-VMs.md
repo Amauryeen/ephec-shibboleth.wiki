@@ -8,10 +8,23 @@ I will first install my two Ubuntu VMs. One will be used as the Identity Provide
 * Open `VMWare ESXi`
 * Open `Virtual Machines`
 * Click on `Create / Register VM`
-* In `Select creation type`, choose `Create a new virtual machine`
+* In `Select creation type`, select `Create a new virtual machine`
 * In `Select a name and guest OS`
   * Enter a name for the VM
-  * In `Compatibility`, choose `ESXi 6.7 U2 virtual machine`
-  * In `Guest OS family`, choose `Linux`
-  * In `Guest OS version`, choose `Ubuntu Linux (64-bit)`
+  * Set `Compatibility` to `ESXi 6.7 U2 virtual machine`
+  * Set `Guest OS family` to `Linux`
+  * Set `Guest OS version` to `Ubuntu Linux (64-bit)`
 * In `Select storage`, choose the appropriate datastore
+* In `Customize settings`
+  * Set `CPU` to `2`
+  * Set `Memory` to `4096` `MB`
+  * Set `Hard disk 1` to `10` `GB`
+  * Set `Network Adapter 1` to the appropriate network (must have Internet)
+  * Set `CD/DVD Drive 1` to `Datastore ISO file`
+    * Click on `Upload` 
+    * Upload [`ubuntu-22.04.3-live-server-amd64.iso`](https://releases.ubuntu.com/22.04.3/ubuntu-22.04.3-live-server-amd64.iso) in the datastore then select it
+* In `Ready to complete`, review the settings then click `Finish`
+
+![image](https://github.com/Amauryeen/ephec-shibboleth/assets/32741920/5981ef53-d00a-42a0-9d01-e7056615d8cf)
+
+    
