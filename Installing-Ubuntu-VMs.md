@@ -25,6 +25,9 @@ I will first install my two Ubuntu VMs. One will be used as the Identity Provide
     * Upload [`ubuntu-22.04.3-live-server-amd64.iso`](https://releases.ubuntu.com/22.04.3/ubuntu-22.04.3-live-server-amd64.iso) in the datastore then select it
 * In `Ready to complete`, review the settings then click `Finish`
 
-![image](https://github.com/Amauryeen/ephec-shibboleth/assets/32741920/5981ef53-d00a-42a0-9d01-e7056615d8cf)
+Your configuration should look similar to [this](https://github.com/Amauryeen/ephec-shibboleth/assets/32741920/5981ef53-d00a-42a0-9d01-e7056615d8cf)
 
-    
+# Installing Ubuntu
+* Power on the newly created VM
+* Click on `Console`
+* Wait for the VM to boot until you see a configuration screen
