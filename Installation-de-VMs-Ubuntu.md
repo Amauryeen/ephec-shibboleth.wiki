@@ -5,9 +5,9 @@ Nous allons installer une VM Ubuntu Server et la dupliquer. L'une servira pour a
 * Télécharger une image de Ubuntu Server. Ce guide utilisera l'image [ubuntu-22.04.3-live-server-amd64.iso](https://releases.ubuntu.com/22.04.3/ubuntu-22.04.3-live-server-amd64.iso).
 
 # Création de la VM
-* Ouvrir VMWare ESXi
+* Ouvrir `VMWare ESXi`
 * Ouvrir `Virtual Machines`
-* Cliquer sur `Create / Register VLM`
+* Cliquer sur `Create / Register VM`
 * Dans `Select creation type`, choisir `Create a new virtual machine`
 * Dans `Select a name and guest OS`
   * Entrer un nom pour la VM
