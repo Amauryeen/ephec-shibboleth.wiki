@@ -31,3 +31,10 @@ Your configuration should look similar to [this](https://github.com/Amauryeen/ep
 * Power on the newly created VM
 * Click on `Console`
 * Wait for the VM to boot until you see a configuration screen
+  * Set `Language to install` to `English (United States)`
+  * Set `Keyboard or input method` to the appropriate value
+* Click on `Install now`
+* Select `Windows Server 2022 Standard Evaluation (Desktop Experience)`
+* Accept the notices and license terms
+* Select `Custom: Install Microsoft Server Operating System only (advanced)`
+* Select `Drive 0 Unallocated Space`
