@@ -37,5 +37,5 @@ Your configuration should look similar to [this](https://github.com/Amauryeen/ep
 * In `Network connections`, connect the VM to the Internet
   * In `Name servers`, use the IP address of the Windows Server
 * Skip `Configure proxy`
-* In *Configure Ubuntu archive mirror`, if it returns `This mirror location passed tests.`, then your VM is connected to the Internet
+* In `Configure Ubuntu archive mirror`, if it returns `This mirror location passed tests.`, then your VM is connected to the Internet
 * If `Installer update available` shows, select `Update to the new installer`
