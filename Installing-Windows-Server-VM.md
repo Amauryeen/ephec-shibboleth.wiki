@@ -50,3 +50,5 @@ Windows Server is now installed and ready to use.
   * Click on `Actions`
   * Click on `Guest OS`
   * Click on `Install VMWare Tools`
+  * In the VM `Console`, open the `File Explorer`, open the `D:` drive and execute the `setup` file. Click `Next` multiple times until it installs.
+  * Restart the VM
