@@ -25,9 +25,17 @@ I will first install my two Ubuntu VMs. One will be used as the Identity Provide
     * Upload [`ubuntu-22.04.3-live-server-amd64.iso`](https://releases.ubuntu.com/22.04.3/ubuntu-22.04.3-live-server-amd64.iso) in the datastore then select it
 * In `Ready to complete`, review the settings then click `Finish`
 
-Your configuration should look similar to [this](https://github.com/Amauryeen/ephec-shibboleth/assets/32741920/5981ef53-d00a-42a0-9d01-e7056615d8cf)
+Your configuration should look similar to [this](https://github.com/Amauryeen/ephec-shibboleth/assets/32741920/5981ef53-d00a-42a0-9d01-e7056615d8cf).
 
 # Installing Ubuntu
 * Power on the newly created VM
 * Click on `Console`
 * Wait for the VM to boot until you see a configuration screen
+* On the welcome page, select `English`
+* In `Keyboard configuration`, choose the appropriate keyboard layout
+* In `Choose type of install`, select `Ubuntu Server`
+* In `Network connections`, connect the VM to the Internet
+  * In `Name servers`, use the IP address of the Windows Server
+* Skip `Configure proxy`
+* In *Configure Ubuntu archive mirror`, if it returns `This mirror location passed tests.`, then your VM is connected to the Internet
+* If `Installer update available` shows, select `Update to the new installer`
