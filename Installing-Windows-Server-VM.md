@@ -18,16 +18,16 @@
 * In `Customize settings`
   * Set `CPU` to `2`
   * Set `Memory` to `2048` `MB`
-  * Set `Hard disk 1` to `32` `GB`
+  * Set `Hard disk 1` to `40` `GB`
   * Set `Network Adapter 1` to the appropriate network (must have Internet)
   * Set `CD/DVD Drive 1` to `Datastore ISO file`
     * Click on `Upload` 
     * Upload [`SERVER_EVAL_x64FRE_en-us.iso`](https://go.microsoft.com/fwlink/p/?LinkID=2195280&clcid=0x409&culture=en-us&country=US) in the datastore then select it
 * In `Ready to complete`, review the settings then click `Finish`
 
-Your configuration should look similar to [this](https://github.com/Amauryeen/ephec-shibboleth/assets/32741920/5981ef53-d00a-42a0-9d01-e7056615d8cf).
+Your configuration should look similar to [this](https://github.com/Amauryeen/ephec-shibboleth/assets/32741920/fe1e09ab-bdfd-47b9-be17-b59b56b518bb).
 
-# Installing Ubuntu
+# Installing Windows Server
 * Power on the newly created VM
 * Click on `Console`
 * Wait for the VM to boot until you see a configuration screen
