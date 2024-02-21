@@ -17,7 +17,7 @@
 * In `Select storage`, choose the appropriate datastore
 * In `Customize settings`
   * Set `CPU` to `2`
-  * Set `Memory` to `2048` `MB`
+  * Set `Memory` to `4096` `MB`
   * Set `Hard disk 1` to `40` `GB`
   * Set `Network Adapter 1` to the appropriate network (must have Internet)
   * Set `CD/DVD Drive 1` to `Datastore ISO file`
@@ -38,3 +38,15 @@ Your configuration should look similar to [this](https://github.com/Amauryeen/ep
 * Accept the notices and license terms
 * Select `Custom: Install Microsoft Server Operating System only (advanced)`
 * Select `Drive 0 Unallocated Space`
+* Windows Server is installing, give it a few minutes
+* In `Customize settings`, set a password for the administrator account
+
+Windows Server is now installed and ready to use.
+
+# Configuring Windows Server
+* Install `VMWare Tools`
+  * Open `VMWare ESXi`
+  * Click on the newly created VM
+  * Click on `Actions`
+  * Click on `Guest OS`
+  * Click on `Install VMWare Tools`
