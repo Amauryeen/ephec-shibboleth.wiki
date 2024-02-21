@@ -52,3 +52,16 @@ Windows Server is now installed and ready to use.
   * Click on `Install VMWare Tools`
   * In the VM `Console`, open the `File Explorer`, open the `D:` drive and execute the `setup` file. Click `Next` multiple times until it installs.
   * Restart the VM
+* Define the network information
+  * Right-click on the Windows icon
+  * Click on `Settings`
+  * Click on `Network & Internet`
+  * Click on `Ethernet`
+  * Click on `Change adapter options`
+  * Right-click on `Ethernet0` then click on `Properties`
+  * Select `Internet Protocol Version 4 (TCP/IPv4)` then click on `Properties`
+  * Fill out a static IP address for the VM
+  * Fill out the DNS information
+    * Preferred: `127.0.0.1`
+    * Alternate: `1.1.1.1`
+  * Click `OK`. A blue window will appear on the right side, click on `Yes`
