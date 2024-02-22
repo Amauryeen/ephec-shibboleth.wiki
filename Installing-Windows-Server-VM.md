@@ -4,7 +4,7 @@
 * Have a VM orchestrator. I will use VMWare ESXi, version [`DellEMC-ESXi-6.7U3-18828794-A16`](https://dl.dell.com/FOLDER08517367M/1/VMware-VMvisor-Installer-6.7.0.update03-18828794.x86_64-DellEMC_Customized-A16.iso)
 * Download a Windows Server image. I will use [`SERVER_EVAL_x64FRE_en-us.iso`](https://go.microsoft.com/fwlink/p/?LinkID=2195280&clcid=0x409&culture=en-us&country=US)
 
-# Creating the first VM
+# Creating the VM
 * Open `VMWare ESXi`
 * Open `Virtual Machines`
 * Click on `Create / Register VM`
