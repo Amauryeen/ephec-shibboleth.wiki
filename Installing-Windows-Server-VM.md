@@ -80,3 +80,25 @@ Windows Server is now installed and ready to use.
   * In `Domain Controller Options`, fill out a password for the DSRM
   * In `Prerequisites Options`, click `Install` when you're ready
   * Once completed, the machine will reboot
+* Configure the `DNS`
+  * Open `Server Manager`
+  * Click on `Tools`
+  * Click on `DNS`
+  * Select your machine
+  * Open `Forward Lookup Zones`
+  * Open `shibboleth.lab`
+  * Add new `A` records which will use the IP addresses of the machines ([image](https://github.com/Amauryeen/ephec-shibboleth/assets/32741920/d9eadf3d-a694-4fa2-a61e-8bb994921c33))
+    * `ad.shibboleth.lab` `10.4.106.1`
+    * `idp.shibboleth.lab` `10.4.106.2`
+    * `sp.shibboleth.lab` `10.4.106.3`
+* Create a user to connect the Identity Provider to the AD
+  * Open `Server Manager`
+  * Click on `Tools`
+  * Click on `Active Directory Users and Computers`
+  * Open `shibboleth.lab`
+  * Open `Users`
+  * Click on `Actions`
+  * In `New`, click on `User`
+  * Set `First name` to `IdPUser`
+  * Set `User logon name` to `idpuser`
+  * Set a password. Keep it, you'll need it for later
