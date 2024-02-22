@@ -36,6 +36,14 @@ Your configuration should look similar to [this](https://github.com/Amauryeen/ep
 * In `Choose type of install`, select `Ubuntu Server`
 * In `Network connections`, connect the VM to the Internet
   * In `Name servers`, use the IP address of the Windows Server
+  * In `Search domains`, use `shibboleth.lab`
 * Skip `Configure proxy`
 * In `Configure Ubuntu archive mirror`, if it returns `This mirror location passed tests.`, then your VM is connected to the Internet
 * If `Installer update available` shows, select `Update to the new installer`
+* Skip `Guided storage configuration`
+* Skip `Storage configuration`
+* In `Profile setup`, input a username and password
+  * Set `Your servers name` to `idp`
+* Skip `Upgrade to Ubuntu Pro`
+* In `SSH Setup`, select `Install OpenSSH server`
+* Skip `Featured Server Snaps`
