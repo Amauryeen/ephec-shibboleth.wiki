@@ -64,3 +64,4 @@ The Identity Provider VM is now ready.
 We will now create the second VM. That new VM will be the Service Provider.
 
 * Do the same steps as `Creating the IdP VM` and `Installing Ubuntu on the IdP VM`
+  * Set the server's hostname to `sp.shibboleth.lab`
