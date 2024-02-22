@@ -4,7 +4,7 @@ I will first install my two Ubuntu VMs. One will be used as the Identity Provide
 * Have a VM orchestrator. I will use VMWare ESXi, version [`DellEMC-ESXi-6.7U3-18828794-A16`](https://dl.dell.com/FOLDER08517367M/1/VMware-VMvisor-Installer-6.7.0.update03-18828794.x86_64-DellEMC_Customized-A16.iso)
 * Download an Ubuntu image. I will use [`ubuntu-22.04.3-live-server-amd64.iso`](https://releases.ubuntu.com/22.04.3/ubuntu-22.04.3-live-server-amd64.iso)
 
-# Creating the first VM
+# Creating the IdP VM
 * Open `VMWare ESXi`
 * Open `Virtual Machines`
 * Click on `Create / Register VM`
@@ -27,7 +27,7 @@ I will first install my two Ubuntu VMs. One will be used as the Identity Provide
 
 Your configuration should look similar to [this](https://github.com/Amauryeen/ephec-shibboleth/assets/32741920/5981ef53-d00a-42a0-9d01-e7056615d8cf).
 
-# Installing Ubuntu
+# Installing Ubuntu on the IdP VM
 * Power on the newly created VM
 * Click on `Console`
 * Wait for the VM to boot until you see a configuration screen
@@ -59,3 +59,8 @@ sudo hostnamectl set-hostname idp.shibboleth.lab
 ```
 
 The Identity Provider VM is now ready.
+
+# Creating and installing the SP VM
+We will now create the second VM. That new VM will be the Service Provider.
+
+* Do the same steps as `Creating the IdP VM` and `Installing Ubuntu on the IdP VM`
