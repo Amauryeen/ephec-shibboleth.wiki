@@ -102,3 +102,10 @@ Windows Server is now installed and ready to use.
   * Set `First name` to `IdPUser`
   * Set `User logon name` to `idpuser`
   * Set a password. Keep it, you'll need it for later
+* Changing the machine's username
+  * Open `Server Manager`
+  * Go in `Local Server`
+  * Click on `Computer name`
+  * Click on `Change...`
+  * Set `Computer name` to `ad`
+  * Click on `OK`
