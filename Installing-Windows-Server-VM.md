@@ -87,7 +87,7 @@ Windows Server is now installed and ready to use.
   * Select your machine
   * Open `Forward Lookup Zones`
   * Open `shibboleth.lab`
-  * Add new `A` records which will use the IP addresses of the machines ([image](https://github.com/Amauryeen/ephec-shibboleth/assets/32741920/d9eadf3d-a694-4fa2-a61e-8bb994921c33))
+  * Add new `A` records which will use the IP addresses of the machines
     * `ws.shibboleth.lab`
     * `idp.shibboleth.lab`
     * `sp.shibboleth.lab`
