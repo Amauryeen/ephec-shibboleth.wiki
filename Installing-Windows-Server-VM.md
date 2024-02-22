@@ -65,3 +65,11 @@ Windows Server is now installed and ready to use.
     * Preferred: `127.0.0.1`
     * Alternate: `1.1.1.1`
   * Click `OK`. A blue window will appear on the right side, click on `Yes`
+* Enable necessary features
+  * Open `Server Manager`
+  * Click on `Manage`
+  * Click on `Add Roles and Features`
+  * In `Installation Type`, select `Role-based or feature-based installation`
+  * In `Server Selection`, select the current machine
+  * In `Server Roles`, select `Active Directory Domain Services` & `DNS Server`
+  * Go to `Confirmation` then click `Install`
