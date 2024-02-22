@@ -1,4 +1,4 @@
-.
+Installing a Windows Server will be useful. We'll use it as a DNS server and it will manage the users and their credentials.
 
 # Prerequisites
 * Have a VM orchestrator. I will use VMWare ESXi, version [`DellEMC-ESXi-6.7U3-18828794-A16`](https://dl.dell.com/FOLDER08517367M/1/VMware-VMvisor-Installer-6.7.0.update03-18828794.x86_64-DellEMC_Customized-A16.iso)
