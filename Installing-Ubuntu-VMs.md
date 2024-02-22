@@ -48,3 +48,8 @@ Your configuration should look similar to [this](https://github.com/Amauryeen/ep
 * In `SSH Setup`, select `Install OpenSSH server`
 * Skip `Featured Server Snaps`
 * Once everything is installed, select `Reboot Now`
+* Update the system
+```
+sudo apt update
+sudo apt upgrade -y
+```
