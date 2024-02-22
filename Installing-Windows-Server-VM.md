@@ -73,3 +73,10 @@ Windows Server is now installed and ready to use.
   * In `Server Selection`, select the current machine
   * In `Server Roles`, select `Active Directory Domain Services` & `DNS Server`
   * Go to `Confirmation` then click `Install`
+* Promote the machine to a `Domain Controller`
+  * Click on the flag on the left of `Manage`
+  * In `Post-deployment Configuration`, click `Promote this server to a domain controller`
+  * In `Deployment Configuration`, select `Add a new forest` and fill out the desired domain name, `shibboleth.lab`
+  * In `Domain Controller Options`, fill out a password for the DSRM
+  * In `Prerequisites Options`, click `Install` when you're ready
+  * Once completed, the machine will reboot
