@@ -57,3 +57,5 @@ sudo apt upgrade -y
 ```
 sudo hostnamectl set-hostname idp.shibboleth.lab
 ```
+
+The Identity Provider VM is now ready.
