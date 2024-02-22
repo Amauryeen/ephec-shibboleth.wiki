@@ -109,3 +109,4 @@ Windows Server is now installed and ready to use.
   * Click on `Change...`
   * Set `Computer name` to `ad`
   * Click on `OK`
+  * Reboot the machine
