@@ -88,9 +88,9 @@ Windows Server is now installed and ready to use.
   * Open `Forward Lookup Zones`
   * Open `shibboleth.lab`
   * Add new `A` records which will use the IP addresses of the machines ([image](https://github.com/Amauryeen/ephec-shibboleth/assets/32741920/d9eadf3d-a694-4fa2-a61e-8bb994921c33))
-    * `ad.shibboleth.lab` `10.4.106.1`
-    * `idp.shibboleth.lab` `10.4.106.2`
-    * `sp.shibboleth.lab` `10.4.106.3`
+    * `ws.shibboleth.lab`
+    * `idp.shibboleth.lab`
+    * `sp.shibboleth.lab`
 * Create a user to connect the Identity Provider to the AD
   * Open `Server Manager`
   * Click on `Tools`
@@ -107,6 +107,6 @@ Windows Server is now installed and ready to use.
   * Go in `Local Server`
   * Click on `Computer name`
   * Click on `Change...`
-  * Set `Computer name` to `ad`
+  * Set `Computer name` to `ws`
   * Click on `OK`
   * Reboot the machine
