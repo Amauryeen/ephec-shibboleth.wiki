@@ -53,3 +53,7 @@ Your configuration should look similar to [this](https://github.com/Amauryeen/ep
 sudo apt update
 sudo apt upgrade -y
 ```
+* Set a proper hostname
+```
+sudo hostnamectl set-hostname idp.shibboleth.lab
+```
