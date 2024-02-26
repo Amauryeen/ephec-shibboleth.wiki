@@ -47,6 +47,7 @@ wget https://registry.idem.garr.it/idem-conf/shibboleth/IDP5/jetty-conf/start.in
 
 mkdir /opt/jetty/tmp
 chown jetty:jetty /opt/jetty/tmp
+chown -R jetty:jetty /opt/jetty /usr/local/src/jetty-src
 
 mkdir /var/log/jetty
 mkdir /opt/jetty/logs
