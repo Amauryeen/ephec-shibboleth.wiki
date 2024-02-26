@@ -17,7 +17,8 @@ rm /tmp/temp-keyring.gpg /tmp/B04F24E3.pub /tmp/temp-keyring.gpg~
 echo "deb [signed-by=/etc/apt/keyrings/amazon-corretto.gpg] https://apt.corretto.aws stable main" >> /etc/apt/sources.list.d/amazon-corretto.list
 echo "#deb-src [signed-by=/etc/apt/keyrings/amazon-corretto.gpg] https://apt.corretto.aws stable main" >> /etc/apt/sources.list.d/amazon-corretto.list
 
-apt update ; apt install -y java-17-amazon-corretto-jdk
+apt update
+apt install -y java-17-amazon-corretto-jdk
 java --version
 ```
-The last message you should see is ``
+The last messages you should see are version information about the Java installation.
