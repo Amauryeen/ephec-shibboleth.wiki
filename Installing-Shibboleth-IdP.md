@@ -88,3 +88,55 @@ service jetty check
 ```
 
 From here, you should find a line showing `Jetty running pid=XXXX`.
+
+### Install Shibboleth IdP
+```
+sudo su -
+```
+```
+cd /usr/local/src
+wget https://shibboleth.net/downloads/identity-provider/5.0.0/shibboleth-identity-provider-5.0.0.tar.gz
+tar -xzf shibboleth-identity-provider-5.*.tar.gz
+
+wget https://shibboleth.net/downloads/identity-provider/5.0.0/shibboleth-identity-provider-5.0.0.tar.gz.asc
+wget https://shibboleth.net/downloads/PGP_KEYS
+gpg --import /usr/local/src/PGP_KEYS
+gpg --verify /usr/local/src/shibboleth-identity-provider-5.0.0.tar.gz.asc /usr/local/src/shibboleth-identity-provider-5.0.0.tar.gz
+
+cd /usr/local/src/shibboleth-identity-provider-5.*/bin
+bash install.sh --hostName $(hostname -f)
+```
+
+You are now prompted to install, it should look as follow:
+```
+Installation Directory: [/opt/shibboleth-idp] ?
+
+INFO  - New Install.  Version: 5.0.0
+INFO  - Creating idp-signing, CN = idp.shibboleth.lab URI = https://idp.shibboleth.lab/idp/shibboleth, keySize=3072
+INFO  - Creating idp-encryption, CN = idp.shibboleth.lab URI = https://idp.shibboleth.lab/idp/shibboleth, keySize=3072
+INFO  - Creating backchannel keystore, CN = idp.shibboleth.lab URI = https://idp.shibboleth.lab/idp/shibboleth, keySize=3072
+INFO  - Creating Sealer KeyStore
+INFO  - No existing versioning property, initializing...
+SAML EntityID: [https://idp.shibboleth.lab/idp/shibboleth] ?
+
+Attribute Scope: [shibboleth.lab] ?
+
+INFO  - Initializing OpenSAML using the Java Services API
+INFO  - Algorithm failed runtime support check, will not be usable: http://www.w3.org/2001/04/xmlenc#ripemd160
+INFO  - Algorithm failed runtime support check, will not be usable: http://www.w3.org/2001/04/xmldsig-more#hmac-ripemd160
+INFO  - Algorithm failed runtime support check, will not be usable: http://www.w3.org/2001/04/xmldsig-more#rsa-ripemd160
+INFO  - Algorithm failed runtime support check, will not be usable: http://www.w3.org/2007/05/xmldsig-more#sha1-rsa-MGF1
+INFO  - Algorithm failed runtime support check, will not be usable: http://www.w3.org/2007/05/xmldsig-more#sha224-rsa-MGF1
+INFO  - Algorithm failed runtime support check, will not be usable: http://www.w3.org/2007/05/xmldsig-more#sha256-rsa-MGF1
+INFO  - Algorithm failed runtime support check, will not be usable: http://www.w3.org/2007/05/xmldsig-more#sha384-rsa-MGF1
+INFO  - Algorithm failed runtime support check, will not be usable: http://www.w3.org/2007/05/xmldsig-more#sha3-224-rsa-MGF1
+INFO  - Algorithm failed runtime support check, will not be usable: http://www.w3.org/2007/05/xmldsig-more#sha3-256-rsa-MGF1
+INFO  - Algorithm failed runtime support check, will not be usable: http://www.w3.org/2007/05/xmldsig-more#sha3-384-rsa-MGF1
+INFO  - Algorithm failed runtime support check, will not be usable: http://www.w3.org/2007/05/xmldsig-more#sha3-512-rsa-MGF1
+INFO  - Algorithm failed runtime support check, will not be usable: http://www.w3.org/2007/05/xmldsig-more#sha512-rsa-MGF1
+INFO  - Creating Metadata to /opt/shibboleth-idp/metadata/idp-metadata.xml
+INFO  - Rebuilding /opt/shibboleth-idp/war/idp.war, Version 5.0.0
+INFO  - Initial populate from /opt/shibboleth-idp/dist/webapp to /opt/shibboleth-idp/webpapp.tmp
+INFO  - Overlay from /opt/shibboleth-idp/edit-webapp to /opt/shibboleth-idp/webpapp.tmp
+INFO  - Creating war file /opt/shibboleth-idp/war/idp.war
+```
