@@ -77,3 +77,12 @@ Run `systemctl edit --full jetty.service` and edit this line:
 ```
 PIDFile=/opt/jetty/jetty.pid
 ```
+
+```
+systemctl daemon-reload
+systemctl enable jetty.service
+service jetty start
+service jetty check
+```
+
+From here, you should find a line showing `Jetty running pid=XXXX`.
