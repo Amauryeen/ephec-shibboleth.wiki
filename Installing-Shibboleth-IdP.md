@@ -204,9 +204,18 @@ sudo su -
 wget https://registry.idem.garr.it/idem-conf/shibboleth/IDP5/apache-conf/idp.example.org.conf -O /etc/apache2/sites-available/$(hostname -f).conf
 nano /etc/apache2/sites-available/$(hostname -f).conf
 ```
-You must now edit and replace all occurrences of `example.com` to `shibboleth.lab`.
+You must now edit and replace all occurrences of `example.org` to `shibboleth.lab`.
 Once that is done, you may resume:
 ```
 a2ensite $(hostname -f).conf
 systemctl reload apache2.service
+```
+
+### Configure the Directory Connection using LADP
+```
+sudo su -
+```
+```
+apt install ldap-utils
+
 ```
