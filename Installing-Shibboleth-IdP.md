@@ -140,3 +140,41 @@ INFO  - Initial populate from /opt/shibboleth-idp/dist/webapp to /opt/shibboleth
 INFO  - Overlay from /opt/shibboleth-idp/edit-webapp to /opt/shibboleth-idp/webpapp.tmp
 INFO  - Creating war file /opt/shibboleth-idp/war/idp.war
 ```
+```
+mkdir /opt/shibboleth-idp/edit-webapp/WEB-INF
+cp /opt/shibboleth-idp/dist/webapp/WEB-INF/web.xml /opt/shibboleth-idp/edit-webapp/WEB-INF/web.xml
+bash /opt/shibboleth-idp/bin/build.sh
+```
+
+### Generate SSL credentials
+```
+sudo su -
+```
+```
+cd /tmp
+openssl genrsa -out idp.shibboleth.lab.key 2048
+openssl req -new -key idp.shibboleth.lab.key -out idp.shibboleth.lab.csr
+openssl x509 -req -days 365 -in idp.shibboleth.lab.csr -signkey idp.shibboleth.lab.key -out idp.shibboleth.lab.crt
+mv idp.shibboleth.lab.key /etc/ssl/private
+mv idp.shibboleth.lab.crt /etc/ssl/certs
+rm idp.shibboleth.lab.csr
+
+wget -O /etc/ssl/certs/GEANT_OV_RSA_CA_4.pem https://crt.sh/?d=2475254782
+wget -O /etc/ssl/certs/SectigoRSAOrganizationValidationSecureServerCA.crt https://crt.sh/?d=924467857
+cat /etc/ssl/certs/SectigoRSAOrganizationValidationSecureServerCA.crt >> /etc/ssl/certs/GEANT_OV_RSA_CA_4.pem
+rm /etc/ssl/certs/SectigoRSAOrganizationValidationSecureServerCA.crt
+
+chmod 400 /etc/ssl/private/$(hostname -f).key
+chmod 644 /etc/ssl/certs/$(hostname -f).crt
+```
+
+### Configure Apache
+```
+mkdir /var/www/html/$(hostname -f)
+chown -R www-data: /var/www/html/$(hostname -f)
+echo '<h1>It Works!</h1>' > /var/www/html/$(hostname -f)/index.html
+
+a2enmod proxy_http ssl headers alias include negotiation
+a2dissite 000-default.conf default-ssl
+systemctl restart apache2.service
+```
