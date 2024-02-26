@@ -40,12 +40,13 @@ tar xzvf jetty-home-11.0.19.tar.gz
 
 ln -nsf jetty-home-11.0.19 jetty-src
 
+useradd -r -M jetty
+
 mkdir -p /opt/jetty
 wget https://registry.idem.garr.it/idem-conf/shibboleth/IDP5/jetty-conf/start.ini -O /opt/jetty/start.ini
 
 mkdir /opt/jetty/tmp
 chown jetty:jetty /opt/jetty/tmp
-
 
 mkdir /var/log/jetty
 mkdir /opt/jetty/logs
