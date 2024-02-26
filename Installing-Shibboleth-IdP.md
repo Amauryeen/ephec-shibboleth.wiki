@@ -1,5 +1,7 @@
 ### Install Java
 ```
+sudo su -
+
 echo 'JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto' > /etc/environment
 source /etc/environment
 export JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto
