@@ -170,6 +170,9 @@ chmod 644 /etc/ssl/certs/$(hostname -f).crt
 
 ### Configure Apache
 ```
+sudo su -
+```
+```
 mkdir /var/www/html/$(hostname -f)
 chown -R www-data: /var/www/html/$(hostname -f)
 echo '<h1>It Works!</h1>' > /var/www/html/$(hostname -f)/index.html
@@ -177,4 +180,33 @@ echo '<h1>It Works!</h1>' > /var/www/html/$(hostname -f)/index.html
 a2enmod proxy_http ssl headers alias include negotiation
 a2dissite 000-default.conf default-ssl
 systemctl restart apache2.service
+```
+
+### Configure Jetty
+```
+sudo su-
+```
+```
+mkdir /opt/jetty/webapps
+wget "https://registry.idem.garr.it/idem-conf/shibboleth/IDP5/jetty-conf/idp.xml" -O /opt/jetty/webapps/idp.xml
+
+cd /opt/shibboleth-idp
+chown -R jetty logs/ metadata/ credentials/ conf/ war/
+
+service jetty restart
+```
+
+### Configure Apache as the front-end of Jetty
+```
+sudo su -
+```
+```
+wget https://registry.idem.garr.it/idem-conf/shibboleth/IDP5/apache-conf/idp.example.org.conf -O /etc/apache2/sites-available/$(hostname -f).conf
+nano /etc/apache2/sites-available/$(hostname -f).conf
+```
+You must now edit and replace all occurrences of `example.com` to `shibboleth.lab`.
+Once that is done, you may resume:
+```
+a2ensite $(hostname -f).conf
+systemctl reload apache2.service
 ```
