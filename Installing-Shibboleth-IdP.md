@@ -1,4 +1,4 @@
-* Install Java
+### Install Java
 ```
 echo 'JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto' > /etc/environment
 source /etc/environment
@@ -16,3 +16,4 @@ echo "#deb-src [signed-by=/etc/apt/keyrings/amazon-corretto.gpg] https://apt.cor
 apt update ; apt install -y java-17-amazon-corretto-jdk
 java --version
 ```
+The last message you should see is ``
