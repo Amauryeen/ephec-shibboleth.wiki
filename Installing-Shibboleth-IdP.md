@@ -249,7 +249,7 @@ idp.attribute.resolver.LDAP.exportAttributes    = sAMAccountName cn sn givenName
 service jetty restart
 ```
 
-### Configure Attributes
+### Configure persistent NameID
 ```
 sudo su -
 ```
@@ -264,4 +264,35 @@ Now, run `nano /opt/shibboleth-idp/conf/saml-nameid.xml` and uncomment the follo
 Finally, run `nano /opt/shibboleth-idp/credentials/secrets.properties` and edit the following line:
 ```
 idp.persistentId.salt = ### result of command 'openssl rand -base64 36' ###
+```
+```
+service jetty restart
+```
+
+### Configure Attribute Resolver
+```
+sudo su -
+```
+```
+wget https://registry.idem.garr.it/idem-conf/shibboleth/IDP5/conf/attribute-resolver-v5-idem-sample.xml -O /opt/shibboleth-idp/conf/attribute-resolver.xml
+```
+Now, open the file using `nano /opt/shibboleth-idp/conf/attribute-resolver.xml` and remove the following lines:
+```
+Line 1:  useStartTLS="%{idp.attribute.resolver.LDAP.useStartTLS:true}"
+Line 2:  trustFile="%{idp.attribute.resolver.LDAP.trustCertificates}"
+```
+```
+service jetty restart
+```
+
+### Configure eduPersonTargetedID
+```
+sudo su -
+```
+```
+wget https://registry.idem.garr.it/idem-conf/shibboleth/IDP5/conf/attributes/custom/eduPersonTargetedID.properties -O /opt/shibboleth-idp/conf/attributes/custom/eduPersonTargetedID.properties
+
+chown jetty:root /opt/shibboleth-idp/conf/attributes/custom/eduPersonTargetedID.properties
+
+service jetty restart
 ```
