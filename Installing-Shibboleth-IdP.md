@@ -215,7 +215,36 @@ systemctl reload apache2.service
 ```
 sudo su -
 ```
+Run `nano /opt/shibboleth-idp/credentials/secrets.properties` and set the following lines:
 ```
-apt install ldap-utils
+idp.authn.LDAP.bindDNCredential              = ###IDPUSER_PASSWORD###
+idp.attribute.resolver.LDAP.bindDNCredential = %{idp.authn.LDAP.bindDNCredential:undefined}
+```
+Then, run `nano /opt/shibboleth-idp/conf/ldap.properties` and set the following lines:
+```
+idp.authn.LDAP.authenticator = bindSearchAuthenticator
+idp.authn.LDAP.ldapURL = ldap://ws.shibboleth.lab
+idp.authn.LDAP.useStartTLS = false
+idp.authn.LDAP.returnAttributes = passwordExpirationTime,loginGraceRemaining
+idp.authn.LDAP.baseDN = CN=Users,DC=ws,DC=shibboleth,DC=lab
+idp.authn.LDAP.subtreeSearch = false
+idp.authn.LDAP.bindDN = CN=idpuser,CN=Users,DC=ws,DC=shibboleth,DC=lab
 
+idp.attribute.resolver.LDAP.ldapURL             = %{idp.authn.LDAP.ldapURL}
+idp.attribute.resolver.LDAP.connectTimeout      = %{idp.authn.LDAP.connectTimeout:PT3S}
+idp.attribute.resolver.LDAP.responseTimeout     = %{idp.authn.LDAP.responseTimeout:PT3S}
+idp.attribute.resolver.LDAP.baseDN              = %{idp.authn.LDAP.baseDN:undefined}
+idp.attribute.resolver.LDAP.bindDN              = %{idp.authn.LDAP.bindDN:undefined}
+
+idp.authn.LDAP.userFilter = (sAMAccountName={user})
+
+idp.attribute.resolver.LDAP.useStartTLS         = %{idp.authn.LDAP.useStartTLS:true}
+idp.attribute.resolver.LDAP.trustCertificates   = %{idp.authn.LDAP.trustCertificates:undefined}
+
+idp.attribute.resolver.LDAP.searchFilter        = (sAMAccountName=$resolutionContext.principal)
+
+idp.attribute.resolver.LDAP.exportAttributes    = sAMAccountName cn sn givenName mail eduPersonAffiliation
+```
+```
+service jetty restart
 ```
