@@ -248,3 +248,20 @@ idp.attribute.resolver.LDAP.exportAttributes    = sAMAccountName cn sn givenName
 ```
 service jetty restart
 ```
+
+### Configure Attributes
+```
+sudo su -
+```
+Run `nano /opt/shibboleth-idp/conf/saml-nameid.properties` and edit the following line:
+```
+idp.persistentId.sourceAttribute = sAMAccountName
+```
+Now, run `nano /opt/shibboleth-idp/conf/saml-nameid.xml` and uncomment the following line:
+```
+<ref bean="shibboleth.SAML2PersistentGenerator" />
+```
+Finally, run `nano /opt/shibboleth-idp/credentials/secrets.properties` and edit the following line:
+```
+idp.persistentId.salt = ### result of command 'openssl rand -base64 36' ###
+```
