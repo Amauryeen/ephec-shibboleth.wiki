@@ -11,7 +11,7 @@ I will first install my two Ubuntu VMs. One will be used as the Identity Provide
 * In `Select creation type`, select `Create a new virtual machine`
 * In `Select a name and guest OS`
   * Enter a name for the VM
-  * Set `Compatibility` to `ESXi 6.7 U2 virtual machine`
+  * Set `Compatibility` to `ESXi 7.0 U2 virtual machine`
   * Set `Guest OS family` to `Linux`
   * Set `Guest OS version` to `Ubuntu Linux (64-bit)`
 * In `Select storage`, choose the appropriate datastore
