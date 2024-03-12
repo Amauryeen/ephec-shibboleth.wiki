@@ -11,9 +11,9 @@ Installing a Windows Server will be useful. We'll use it as a DNS server and it 
 * In `Select creation type`, select `Create a new virtual machine`
 * In `Select a name and guest OS`
   * Enter a name for the VM
-  * Set `Compatibility` to `ESXi 6.7 U2 virtual machine`
+  * Set `Compatibility` to `ESXi 7.0 U2 virtual machine`
   * Set `Guest OS family` to `Windows`
-  * Set `Guest OS version` to `Microsoft Windows Server 2016 or later (64-bit)`
+  * Set `Guest OS version` to `Microsoft Windows Server 2022 (64-bit)`
 * In `Select storage`, choose the appropriate datastore
 * In `Customize settings`
   * Set `CPU` to `2`
