@@ -32,7 +32,7 @@ The last messages you should see are version information about the Java installa
 sudo su -
 ```
 ```
-apt install apache2
+apt install -y apache2
 
 cd /usr/local/src
 wget https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-home/11.0.19/jetty-home-11.0.19.tar.gz
@@ -66,7 +66,7 @@ cd /etc/init.d
 ln -s /usr/local/src/jetty-src/bin/jetty.sh jetty
 cp /usr/local/src/jetty-src/bin/jetty.service /etc/systemd/system/jetty.service
 
-apt install libjakarta-servlet-api-java
+apt install -y libjakarta-servlet-api-java
 cd /opt/jetty
 java -jar /usr/local/src/jetty-src/start.jar --add-module=logging-logback
 mkdir /opt/jetty/etc
