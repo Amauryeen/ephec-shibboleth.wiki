@@ -95,10 +95,10 @@ sudo su -
 ```
 ```
 cd /usr/local/src
-wget https://shibboleth.net/downloads/identity-provider/5.0.0/shibboleth-identity-provider-5.0.0.tar.gz
+wget https://shibboleth.net/downloads/identity-provider/5.0.0/shibboleth-identity-provider-5.1.1.tar.gz
 tar -xzf shibboleth-identity-provider-5.*.tar.gz
 
-wget https://shibboleth.net/downloads/identity-provider/5.0.0/shibboleth-identity-provider-5.0.0.tar.gz.asc
+wget https://shibboleth.net/downloads/identity-provider/5.0.0/shibboleth-identity-provider-5.1.1.tar.gz.asc
 wget https://shibboleth.net/downloads/PGP_KEYS
 gpg --import /usr/local/src/PGP_KEYS
 gpg --verify /usr/local/src/shibboleth-identity-provider-5.0.0.tar.gz.asc /usr/local/src/shibboleth-identity-provider-5.0.0.tar.gz
